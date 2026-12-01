@@ -1,0 +1,54 @@
+/* Buttons, Karten, Badges und gemeinsame UI-Bausteine */
+.home-button, .button {
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--line); border-radius: 13px; padding: 10px 16px;
+  background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 700;
+  text-decoration: none; transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+.home-button { flex: 0 0 auto; white-space: nowrap; }
+.home-button:hover, .button:hover { border-color: var(--hover-border); box-shadow: 0 6px 16px rgba(40, 44, 82, .08); transform: translateY(-1px); }
+.theme-toggle {
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 1px solid var(--accent-border); border-radius: 13px; padding: 8px 12px;
+  background: var(--accent-soft); color: var(--accent); cursor: pointer; font-weight: 750;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+.theme-toggle:hover { border-color: var(--hover-border); background: var(--surface-soft); transform: translateY(-1px); }
+.theme-toggle-icon { width: 20px; height: 20px; flex: 0 0 auto; display: grid; place-items: center; }
+.theme-toggle-icon svg { display: block; width: 20px; height: 20px; }
+.button-primary { border-color: var(--accent); background: var(--accent); color: var(--primary-ink); }
+.button-primary:hover { border-color: var(--accent-dark); background: var(--accent-dark); }
+.button-quiet { border-color: transparent; background: transparent; color: var(--muted); }
+.button-quiet:hover { border-color: var(--line); background: var(--surface); color: var(--ink); }
+.button-small { min-height: 38px; padding: 7px 12px; font-size: .91rem; }
+.button:disabled { opacity: .58; cursor: default; transform: none; box-shadow: none; }
+
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 18px; }
+.subject-card, .panel, .test-card, .difficulty-card, .question-card, .result-review {
+  border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: 0 9px 28px rgba(40, 44, 82, .055);
+}
+.subject-card { display: flex; min-height: 240px; flex-direction: column; padding: 24px; transition: transform 160ms ease, box-shadow 160ms ease; }
+.subject-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.subject-card-top { display: flex; align-items: flex-start; gap: 16px; }
+.subject-icon { width: 54px; height: 54px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 18px; color: #fff; background: linear-gradient(145deg, #827eff, #5854d3); font-weight: 850; letter-spacing: -.04em; }
+.subject-name { margin: 4px 0 6px; font-size: 1.35rem; }
+.subject-description { margin: 0; color: var(--muted); }
+.card-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: auto; padding-top: 24px; }
+.card-footer .count-label { min-width: 0; max-width: 100%; line-height: 1.35; }
+.card-footer .button { min-width: 144px; justify-self: end; white-space: nowrap; }
+.count-label, .pill { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 11px; background: var(--surface-soft); color: var(--muted); font-size: .84rem; font-weight: 700; }
+
+.topic-number { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--accent-border); border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: .86rem; font-weight: 800; }
+
+.test-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-left: 49px; padding: 20px 22px; transition: border-color 140ms ease, transform 140ms ease; }
+.test-card:hover { border-color: var(--hover-border); transform: translateY(-1px); }
+.subject-card-top > div:last-child, .test-card > div:first-child, .difficulty-card { min-width: 0; }
+.subject-name, .subject-description, .test-card h3, .test-card p, .difficulty-card h3, .difficulty-card p, .difficulty-card .start-label { overflow-wrap: anywhere; }
+.test-card > .button { flex: 0 0 auto; max-width: 100%; }
+.test-card h3 { margin: 0 0 4px; }
+.test-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+.test-card-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.test-card-meta .pill { max-width: 100%; white-space: normal; }
+.test-status-note { margin: 10px 0 0 !important; color: var(--muted); font-size: .86rem !important; }
+
+.empty-state { border: 1px dashed var(--line); border-radius: 20px; padding: 28px; background: var(--empty-background); color: var(--muted); text-align: center; }
